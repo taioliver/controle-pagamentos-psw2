@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Categorias | Controle de Pagamentos{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h2 mb-1">Categorias</h1><p class="text-secondary mb-0">Organize seus tipos de despesas e receitas.</p></div><a class="btn btn-primary" href="{% url 'categoria_create' %}">+ Nova categoria</a></div>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Nome</th><th>Descrição</th><th>Status</th><th></th></tr></thead><tbody>
+{% for categoria in categorias %}<tr><td class="fw-semibold">{{ categoria.nome }}</td><td>{{ categoria.descricao|truncatechars:65 }}</td><td>{% if categoria.ativa %}<span class="badge text-bg-success">Ativa</span>{% else %}<span class="badge text-bg-secondary">Inativa</span>{% endif %}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'categoria_detail' categoria.pk %}">Detalhes</a></td></tr>
+{% empty %}<tr><td colspan="4" class="text-center text-secondary py-4">Nenhuma categoria cadastrada.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

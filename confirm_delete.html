@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} | Controle de Pagamentos{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7"><div class="card border-0 shadow-sm"><div class="card-body p-4"><h1 class="h3">{{ titulo }}</h1><p>Tem certeza de que deseja excluir <strong>{{ objeto }}</strong>? Esta ação não poderá ser desfeita.</p><form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Sim, excluir</button><a class="btn btn-outline-secondary ms-2" href="{% url voltar voltar_pk %}">Cancelar</a></form></div></div></div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ categoria.nome }} | Categoria{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"><div><a href="{% url 'categoria_list' %}" class="text-decoration-none small">← Voltar para categorias</a><h1 class="h2 mt-2 mb-0">{{ categoria.nome }}</h1></div><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{% url 'categoria_update' categoria.pk %}">Editar</a><a class="btn btn-outline-danger" href="{% url 'categoria_delete' categoria.pk %}">Excluir</a></div></div>
+<div class="card border-0 shadow-sm"><div class="card-body p-4"><dl class="row mb-0"><dt class="col-sm-3">ID</dt><dd class="col-sm-9">{{ categoria.id }}</dd><dt class="col-sm-3">Nome</dt><dd class="col-sm-9">{{ categoria.nome }}</dd><dt class="col-sm-3">Descrição</dt><dd class="col-sm-9">{{ categoria.descricao|linebreaksbr }}</dd><dt class="col-sm-3">Ativa</dt><dd class="col-sm-9">{% if categoria.ativa %}Sim{% else %}Não{% endif %}</dd></dl></div></div>
+<div class="mt-4"><h2 class="h5">Pagamentos desta categoria</h2>{% for pagamento in categoria.pagamentos.all %}<p class="mb-1"><a href="{% url 'pagamento_detail' pagamento.pk %}">{{ pagamento.titulo }}</a> — R$ {{ pagamento.valor|floatformat:2 }}</p>{% empty %}<p class="text-secondary">Nenhum pagamento vinculado.</p>{% endfor %}</div>
+{% endblock %}

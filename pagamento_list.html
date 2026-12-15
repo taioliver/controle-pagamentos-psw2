@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Pagamentos | Controle de Pagamentos{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h1 class="h2 mb-1">Pagamentos</h1><p class="text-secondary mb-0">Consulte e acompanhe seus lançamentos.</p></div><a class="btn btn-primary" href="{% url 'pagamento_create' %}">+ Novo pagamento</a></div>
+<form method="get" class="d-flex gap-2 mb-3"><select name="status" class="form-select w-auto"><option value="">Todos</option><option value="pago" {% if status == "pago" %}selected{% endif %}>Pagos</option><option value="pendente" {% if status == "pendente" %}selected{% endif %}>Pendentes</option></select><button class="btn btn-outline-primary">Filtrar</button><a class="btn btn-outline-secondary" href="{% url 'pagamento_list' %}">Limpar</a></form>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Título</th><th>Categoria</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody>
+{% for pagamento in pagamentos %}<tr><td class="fw-semibold">{{ pagamento.titulo }}</td><td>{{ pagamento.categoria.nome }}</td><td>{{ pagamento.data_vencimento|date:"d/m/Y" }}</td><td>R$ {{ pagamento.valor|floatformat:2 }}</td><td>{% if pagamento.pago %}<span class="badge text-bg-success">Pago</span>{% else %}<span class="badge text-bg-warning">Pendente</span>{% endif %}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'pagamento_detail' pagamento.pk %}">Detalhes</a></td></tr>
+{% empty %}<tr><td colspan="6" class="text-center text-secondary py-4">Nenhum pagamento encontrado.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
